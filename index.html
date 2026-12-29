@@ -15,89 +15,24 @@
       --border: #2a303c;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px 14px 40px;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px 14px 40px; }
     .container { max-width: 560px; margin: 0 auto; }
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .header h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .badge {
-      display: inline-block;
-      background: rgba(22, 163, 74, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .header, .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .header { text-align: center; padding: 20px; }
+    .header h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .badge { display: inline-block; background: rgba(22,163,74,.16); color: #4ade80; border: 1px solid rgba(74,222,128,.35); padding: 4px 12px; border-radius: 999px; font-size: .85rem; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .item:last-child { border-bottom: none; }
-    .item-title { font-weight: 700; font-size: 1rem; }
-    .item-price { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .item-title { font-weight: 700; }
+    .item-price { color: var(--muted); font-size: .9rem; }
     .qty-box { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #232934;
-      color: var(--text);
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
+    .qty-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: #232934; color: var(--text); font-size: 1.1rem; cursor: pointer; }
     .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
-    label { display: block; font-size: 0.9rem; color: var(--muted); margin: 10px 0 6px; }
-    input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #11151b;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    .summary {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .wa-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: var(--whatsapp);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .note { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 10px; }
+    label { display: block; font-size: .9rem; color: var(--muted); margin: 10px 0 6px; }
+    input, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: #11151b; color: var(--text); font-size: .95rem; }
+    .summary { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+    .wa-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--whatsapp); color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .note { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -105,3 +40,64 @@
     <div class="header">
       <h1>قطرميز للدواجن</h1>
       <div class="badge">توصيل مجاني: 8:00 ص – 12:00 ظ</div>
+    </div>
+    <div class="card" id="menu"></div>
+    <div class="card">
+      <label for="customerName">الاسم</label>
+      <input id="customerName" type="text" placeholder="اكتب اسمك" />
+      <label for="customerAddress">العنوان / الحي</label>
+      <input id="customerAddress" type="text" placeholder="اكتب عنوان التوصيل" />
+      <label for="customerNotes">ملاحظات إضافية</label>
+      <textarea id="customerNotes" rows="2" placeholder="اختياري"></textarea>
+    </div>
+    <div class="card">
+      <div class="summary"><span>الإجمالي</span><span id="totalPrice">0 ل.س</span></div>
+      <button class="wa-btn" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+      <div class="note">سيتم فتح واتساب على الرقم +963 930720740 مع تفاصيل طلبك</div>
+    </div>
+  </div>
+  <script>
+    const PHONE = "963930720740";
+    const items = [
+      { name: "بيض", price: 500, qty: 0 },
+      { name: "شاورما", price: 880, qty: 0 },
+      { name: "شيش طاووق", price: 880, qty: 0 },
+      { name: "مايونيز إضافي", price: 100, qty: 0 },
+      { name: "كريم ثوم", price: 100, qty: 0 }
+    ];
+    const menuEl = document.getElementById("menu");
+    const totalEl = document.getElementById("totalPrice");
+    function renderMenu() {
+      menuEl.innerHTML = items.map((item, i) => `
+        <div class="item">
+          <div><div class="item-title">${item.name}</div><div class="item-price">${item.price} ل.س</div></div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      totalEl.textContent = `${items.reduce((s, i) => s + i.price * i.qty, 0)} ل.س`;
+    }
+    function changeQty(i, d) {
+      items[i].qty = Math.max(0, items[i].qty + d);
+      renderMenu();
+    }
+    function sendOrder() {
+      const selected = items.filter(i => i.qty > 0);
+      if (!selected.length) return alert("يرجى اختيار صنف واحد على الأقل.");
+      const name = document.getElementById("customerName").value.trim() || "غير محدد";
+      const address = document.getElementById("customerAddress").value.trim() || "غير محدد";
+      const notes = document.getElementById("customerNotes").value.trim();
+      const total = selected.reduce((s, i) => s + i.price * i.qty, 0);
+      let msg = `طلب جديد - قطرميز للدواجن\nالاسم: ${name}\nالعنوان: ${address}\nالتوصيل: مجاني (8:00 ص - 12:00 ظ)\n\n`;
+      selected.forEach(i => msg += `- ${i.name} × ${i.qty} = ${i.price * i.qty} ل.س\n`);
+      msg += `\nالإجمالي: ${total} ل.س`;
+      if (notes) msg += `\nملاحظات: ${notes}`;
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    renderMenu();
+  </script>
+</body>
+</html>
